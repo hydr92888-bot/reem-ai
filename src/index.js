@@ -127,6 +127,17 @@ function addMessage(text) {
   messagesBox.scrollTop = messagesBox.scrollHeight;
 }
 
+function speakReply(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ar';
+  const voices = window.speechSynthesis.getVoices();
+  const arabicVoice = voices.find(v => v.lang.toLowerCase().startsWith('ar'));
+  if (arabicVoice) utterance.voice = arabicVoice;
+  window.speechSynthesis.speak(utterance);
+}
+
 async function sendMessage() {
   const text = input.value.trim();
   if (!text || send.disabled) return;
@@ -153,6 +164,7 @@ async function sendMessage() {
 
     const reply = data.reply || 'ما وصلني رد واضح.';
     addMessage('ريم: ' + reply);
+    speakReply(reply);
     history.push({ role: 'assistant', content: reply });
   } catch (error) {
     waiting.remove();
