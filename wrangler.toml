@@ -1,3 +1,6 @@
-name = "hidden-term-37e2"
+name = "reem-ai"
 main = "src/index.js"
 compatibility_date = "2026-12-17"
+
+[ai]
+binding = "AI"
